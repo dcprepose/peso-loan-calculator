@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="A simple loan calculator to estimate monthly payments in Philippine pesos.">
+    <title>Peso Loan Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="calculator">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">₱</div>
+          <div>
+            <p class="eyebrow">PLAN WITH CONFIDENCE</p>
+            <h1>Peso Loan Calculator</h1>
+          </div>
+        </div>
+        <p class="currency-note"><span class="status-dot"></span> Philippine peso (PHP)</p>
+      </header>
+
+      <section class="summary" aria-label="Loan summary">
+        <div class="monthly-summary">
+          <p class="metric-label">Estimated monthly payment</p>
+          <p class="monthly-value" id="monthly-payment" aria-live="polite">₱0.00</p>
+          <p class="metric-note">before extra payments</p>
+        </div>
+        <div class="summary-metrics">
+          <div class="metric">
+            <p class="metric-label">Total interest</p>
+            <p class="metric-value" id="total-interest">₱0</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Total payments</p>
+            <p class="metric-value" id="total-payments">₱0</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Payoff time</p>
+            <p class="metric-value" id="payoff-time">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chart-heading">
+        <div class="chart-heading">
+          <div>
+            <h2 id="chart-heading">Payment breakdown</h2>
+            <p>How your payments are split between principal and interest</p>
+          </div>
+          <div class="legend" aria-label="Chart legend">
+            <span><i class="legend-swatch principal-swatch"></i>Principal</span>
+            <span><i class="legend-swatch interest-swatch"></i>Interest</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <svg id="payment-chart" role="img" aria-label="Chart of principal and interest paid per year"></svg>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Loan details">
+        <div class="control">
+          <div class="control-heading">
+            <label for="amount-number">Loan amount</label>
+            <div class="number-wrap">
+              <span aria-hidden="true">₱</span>
+              <input id="amount-number" type="text" value="40,000" inputmode="numeric" autocomplete="off">
+            </div>
+          </div>
+          <input class="range" id="amount-range" type="range" min="10000" max="10000000" step="1" value="40000" aria-label="Loan amount slider">
+          <div class="range-labels"><span>₱10,000</span><span id="amount-range-max">₱10,000,000</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-heading">
+            <label for="rate-number">Monthly interest rate</label>
+            <div class="number-wrap suffix-wrap">
+              <input id="rate-number" type="number" min="0" max="5" step="0.1" value="3.5" inputmode="decimal">
+              <span aria-hidden="true">%</span>
+            </div>
+          </div>
+          <input class="range" id="rate-range" type="range" min="0" max="5" step="0.1" value="3.5" aria-label="Monthly interest rate slider">
+          <div class="range-labels"><span>0%</span><span>5%</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-heading">
+            <label for="term-number">Loan term</label>
+            <div class="number-wrap suffix-wrap">
+              <input id="term-number" type="number" min="1" max="360" step="1" value="12" inputmode="numeric">
+              <span>months</span>
+            </div>
+          </div>
+          <input class="range" id="term-range" type="range" min="1" max="360" step="1" value="12" aria-label="Loan term in months slider">
+          <div class="range-labels"><span>1 month</span><span>360 months</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-heading">
+            <label for="extra-number">Extra monthly payment</label>
+            <div class="number-wrap">
+              <span aria-hidden="true">₱</span>
+              <input id="extra-number" type="text" value="0" inputmode="numeric" autocomplete="off">
+            </div>
+          </div>
+          <input class="range" id="extra-range" type="range" min="0" max="1000000" step="1" value="0" aria-label="Extra monthly payment slider">
+          <div class="range-labels"><span>₱0</span><span>₱1,000,000</span></div>
+        </div>
+      </section>
+
+      <footer class="disclaimer">
+        <span class="info-icon" aria-hidden="true">i</span>
+        <p>Estimate only. Actual loan payments may vary based on lender fees, terms, and rounding.</p>
+        <span class="credit">Made by Darvz The iTech</span>
+      </footer>
+    </main>
+  </body>
+</html>
